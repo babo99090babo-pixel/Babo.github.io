@@ -13,14 +13,14 @@
 :root{
   --bg:#ffffff; --surface:#f8f9fa; --surface2:#eef1f3; --card:#ffffff;
   --text:#202124; --muted:#5f6368; --line:#e0e3e7;
-  --green:#01875f; --green-d:#00684a; --green-soft:#e6f4ef;
+  --green:#1a73e8; --green-d:#1a73e8; --green-soft:#e8f0fe;
   --blue:#1a73e8; --amber:#f9ab00; --red:#d93025;
-  --wa:#25d366; --wa-d:#128c4a;
+  --wa:#25d366; --wa-d:#1a73e8;
   --shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06);
   --radius:18px;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#131314; --surface:#1e1f20; --surface2:#28292a; --card:#1e1f20; --text:#e3e3e3; --muted:#9aa0a6; --line:#3c4043; --green-soft:#12382c; --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.35); }
+  :root{ --bg:#131314; --surface:#1e1f20; --surface2:#28292a; --card:#1e1f20; --text:#e3e3e3; --muted:#9aa0a6; --line:#3c4043; --green-soft:#0d47a1; --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.35); }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -41,18 +41,18 @@ header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px s
 .search input::placeholder{color:var(--muted)}
 .btn{border:0;cursor:pointer;border-radius:999px;padding:10px 20px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:.15s}
 .btn-green{background:var(--green);color:#fff}.btn-green:hover{background:var(--green-d)}
-.btn-wa{background:var(--wa);color:#062e18}.btn-wa:hover{background:#1eb856}
+.btn-wa{background:var(--wa);color:#0d47a1}.btn-wa:hover{background:#1eb856}
 .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--line)}
 .btn-block{width:100%}
 
 /* Hero */
 .hero{padding:28px 0 8px}
-.hero-box{background:linear-gradient(135deg,#01875f,#014d36);color:#fff;border-radius:24px;padding:28px 24px;overflow:hidden;position:relative}
+.hero-box{background:linear-gradient(135deg,#1a73e8,#1565c0);color:#fff;border-radius:24px;padding:28px 24px;overflow:hidden;position:relative}
 .hero-box h1{font-family:"Cairo",sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.25;margin:0 0 10px;font-weight:900}
 .hero-box p{margin:0 0 20px;font-size:clamp(15px,2.4vw,18px);opacity:.92;max-width:640px}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
 .hero-actions .btn{padding:12px 22px}
-.btn-white{background:#fff;color:#014d36}
+.btn-white{background:#fff;color:#1565c0}
 .btn-outline-w{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
 .hero-stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:14px}
 .hero-stats b{display:block;font-size:20px;font-family:"Cairo",sans-serif}
@@ -104,7 +104,7 @@ section{padding:26px 0}
 .err{display:none;background:#fce8e6;color:#a50e0e;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
 @media (prefers-color-scheme: dark){.err{background:#5c1a16;color:#f2b8b5}}
 .err.show{display:block}
-.wa-box{background:#0b3d2e;color:#fff;border-radius:20px;padding:22px}
+.wa-box{background:#0d47a1;color:#fff;border-radius:20px;padding:22px}
 .wa-box h3{font-family:"Cairo",sans-serif;margin:0 0 8px;font-size:19px}
 .wa-box p{opacity:.9;font-size:14px;margin:0 0 14px}
 .wa-num{font-size:22px;font-weight:900;letter-spacing:.04em;direction:ltr;text-align:right;font-family:"Cairo",sans-serif;margin:10px 0 16px}
@@ -306,7 +306,7 @@ var APPS = [
   {name:"تعلم الإنجليزية بسهولة", dev:"أكاديمية لغتي", cat:"تعليم", rating:4.8, downloads:"1M+", size:"26 MB", ver:"2.5", color:"#1565c0", desc:"دروس قصيرة يومية للمفردات والقواعد والنطق، مع اختبارات تفاعلية ومتابعة لتقدّمك. مناسب للمبتدئين ومن يستعد لاختبارات اللغة."},
   {name:"ألغاز الذكاء", dev:"فريق برين جيمز", cat:"ألعاب", rating:4.5, downloads:"250K+", size:"54 MB", ver:"1.9", color:"#ef6c00", desc:"مئات الألغاز والألعاب الذهنية المتدرجة الصعوبة: سودوكو، كلمات متقاطعة، وألغاز منطق — تحدّث أسبوعياً ولوحات صدارة للأصدقاء."},
   {name:"مهامّي — منظم يومك", dev:"مهامّي", cat:"إنتاجية", rating:4.6, downloads:"100K+", size:"12 MB", ver:"4.0", color:"#00838f", desc:"قوائم مهام وتذكيرات ذكية ومزامنة فورية، مع تقارير أسبوعية لإنجازك. واجهة عربية كاملة ووضع تركيز يساعدك على إنهاء ما بدأته."},
-  {name:"لياقة اليوم", dev:"هيلث لاب", cat:"صحة ولياقة", rating:4.4, downloads:"300K+", size:"31 MB", ver:"2.1", color:"#2e7d32", desc:"خطط تمارين منزلية بدون معدات، عدّ خطوات وسعرات، وتذكير بشرب الماء. برامج مصنفة حسب هدفك: لياقة، قوة، أو مرونة."},
+  {name:"لياقة اليوم", dev:"هيلث لاب", cat:"صحة ولياقة", rating:4.4, downloads:"300K+", size:"31 MB", ver:"2.1", color:"#1a73e8", desc:"خطط تمارين منزلية بدون معدات، عدّ خطوات وسعرات، وتذكير بشرب الماء. برامج مصنفة حسب هدفك: لياقة، قوة، أو مرونة."},
   {name:"دردشة سريعة", dev:"تواصل تك", cat:"تواصل", rating:4.3, downloads:"2M+", size:"44 MB", ver:"5.7", color:"#0277bd", desc:"مراسلة فورية خفيفة تعمل بسلاسة حتى مع اتصال ضعيف، مع مجموعات ومكالمات صوتية ومشاركة ملفات — وتصميم يراعي خصوصيتك."},
   {name:"موسيقى هادئة", dev:"نغم", cat:"موسيقى", rating:4.6, downloads:"750K+", size:"19 MB", ver:"1.4", color:"#6a1b9a", desc:"مكتبة مقاطع هادئة للتركيز والنوم والاسترخاء، مع مؤقّت نوم وقوائم تشغيل جاهزة حسب مزاجك — وتشغيل في الخلفية."},
   {name:"وصفات بيتي", dev:"مطبخنا", cat:"طعام", rating:4.7, downloads:"400K+", size:"22 MB", ver:"2.8", color:"#c62828", desc:"آلاف الوصفات المنزلية بخطوات مصوّرة ومقادير دقيقة، مع بحث بالمكوّنات المتوفرة عندك وقوائم تسوق تلقائية."},
