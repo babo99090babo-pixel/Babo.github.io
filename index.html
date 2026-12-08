@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>SD Play — متجر التطبيقات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f8f9fa; --surface2:#eef1f3; --card:#ffffff;
+  --text:#202124; --muted:#5f6368; --line:#e0e3e7;
+  --green:#01875f; --green-d:#00684a; --green-soft:#e6f4ef;
+  --blue:#1a73e8; --amber:#f9ab00; --red:#d93025;
+  --wa:#25d366; --wa-d:#128c4a;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.06);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#131314; --surface:#1e1f20; --surface2:#28292a; --card:#1e1f20; --text:#e3e3e3; --muted:#9aa0a6; --line:#3c4043; --green-soft:#12382c; --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Tajawal","Cairo",system-ui,sans-serif;background:var(--bg);color:var(--text);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.6}
+button,[role="button"],select,input,textarea{font-family:inherit}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* Header */
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Cairo",sans-serif;font-weight:900;font-size:26px;letter-spacing:-.02em;text-decoration:none}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:900;flex:0 0 auto}
+.logo span em{font-style:normal;color:var(--green)}
+.search{flex:1 1 140px;min-width:0;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0 16px}
+.search input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:none;color:var(--text);font-size:16px;min-height:44px}
+.search input::placeholder{color:var(--muted)}
+.btn{border:0;cursor:pointer;border-radius:999px;padding:10px 20px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:.15s}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:var(--green-d)}
+.btn-wa{background:var(--wa);color:#062e18}.btn-wa:hover{background:#1eb856}
+.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.btn-block{width:100%}
+
+/* Hero */
+.hero{padding:28px 0 8px}
+.hero-box{background:linear-gradient(135deg,#01875f,#014d36);color:#fff;border-radius:24px;padding:28px 24px;overflow:hidden;position:relative}
+.hero-box h1{font-family:"Cairo",sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.25;margin:0 0 10px;font-weight:900}
+.hero-box p{margin:0 0 20px;font-size:clamp(15px,2.4vw,18px);opacity:.92;max-width:640px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-actions .btn{padding:12px 22px}
+.btn-white{background:#fff;color:#014d36}
+.btn-outline-w{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.hero-stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:14px}
+.hero-stats b{display:block;font-size:20px;font-family:"Cairo",sans-serif}
+
+/* Sections */
+section{padding:26px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sec-head h2{font-family:"Cairo",sans-serif;font-size:22px;margin:0;font-weight:800}
+.sec-head p{color:var(--muted);margin:4px 0 0;font-size:14px}
+
+/* Categories */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:8px 18px;cursor:pointer;font-weight:700;font-size:14px;min-height:40px}
+.chip.active{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+
+/* Apps grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;cursor:pointer;text-align:right;width:100%;color:var(--text)}
+.app:hover{box-shadow:var(--shadow)}
+.app-icon{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;color:#fff;font-family:"Cairo",sans-serif;font-weight:900;font-size:26px;margin-bottom:12px}
+.app h3{margin:0 0 2px;font-size:16px;line-height:1.4;font-weight:800;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.app .dev{color:var(--muted);font-size:13px;margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.meta .star{color:var(--text);font-weight:800}
+.cat-tag{display:inline-block;margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted)}
+.empty{display:none;text-align:center;padding:36px 16px;color:var(--muted);border:1.5px dashed var(--line);border-radius:var(--radius)}
+.empty.show{display:block}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.step{background:var(--surface);border-radius:var(--radius);padding:20px}
+.step-num{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-family:"Cairo",sans-serif;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:16px}
+.step p{margin:0;color:var(--muted);font-size:14px}
+
+/* Submit */
+.submit-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start;margin-top:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.panel h3{font-family:"Cairo",sans-serif;margin:0 0 4px;font-size:19px}
+.panel .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field label i{color:var(--red);font-style:normal}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:11px 14px;font-size:15px;outline:none}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.field .hint{font-size:12px;color:var(--muted);margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{display:none;background:#fce8e6;color:#a50e0e;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+@media (prefers-color-scheme: dark){.err{background:#5c1a16;color:#f2b8b5}}
+.err.show{display:block}
+.wa-box{background:#0b3d2e;color:#fff;border-radius:20px;padding:22px}
+.wa-box h3{font-family:"Cairo",sans-serif;margin:0 0 8px;font-size:19px}
+.wa-box p{opacity:.9;font-size:14px;margin:0 0 14px}
+.wa-num{font-size:22px;font-weight:900;letter-spacing:.04em;direction:ltr;text-align:right;font-family:"Cairo",sans-serif;margin:10px 0 16px}
+.rules{margin:16px 0 0;padding:0;list-style:none}
+.rules li{padding:9px 0;border-top:1px solid var(--line);font-size:14px;display:flex;gap:8px}
+.rules li::before{content:"✓";color:var(--green);font-weight:900}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+
+/* Modal */
+dialog{border:0;padding:0;border-radius:22px;max-width:520px;width:calc(100% - 32px);background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.modal{padding:24px}
+.modal-top{display:flex;gap:16px;align-items:flex-start}
+.modal-top .app-icon{width:76px;height:76px;font-size:32px;border-radius:18px;margin:0;flex:0 0 auto}
+.modal h3{font-family:"Cairo",sans-serif;font-size:22px;margin:0;line-height:1.3}
+.modal .dev{color:var(--green);font-weight:700;font-size:14px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:20px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.stats-row b{display:block;color:var(--text);font-size:15px}
+.modal .desc{font-size:15px;color:var(--text)}
+.modal-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.modal-actions .btn{flex:1;min-width:140px}
+.close-x{margin-inline-start:auto;background:var(--surface);border:1px solid var(--line);width:40px;height:40px;min-height:40px;border-radius:50%;cursor:pointer;font-size:18px;color:var(--text);flex:0 0 auto}
+
+/* Toast + float */
+.toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translate(-50%,80px);background:#202124;color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:700;z-index:80;transition:.25s;opacity:0;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.float-wa{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline-start:16px;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.25);text-decoration:none}
+.float-wa svg{width:30px;height:30px;fill:#fff}
+
+footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:14px;margin-top:10px}
+footer .cols{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between}
+footer b{color:var(--text);font-family:"Cairo",sans-serif}
+footer a{color:var(--green);text-decoration:none;font-weight:700}
+
+@media (max-width:720px){
+  .logo{font-size:22px}
+  .head{gap:10px}
+  .steps{grid-template-columns:1fr}
+  .submit-grid{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+  .stats-row{grid-template-columns:repeat(2,1fr);gap:14px}
+  .head .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#"><span class="logo-mark">S</span><span>SD <em>Play</em></span></a>
+    <label class="search" aria-label="بحث">
+      <span aria-hidden="true">🔍</span>
+      <input id="searchInput" type="search" placeholder="ابحث عن تطبيق أو لعبة…" autocomplete="off">
+    </label>
+    <a class="btn btn-green" href="#publish">＋ انشر تطبيقك</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-box">
+      <h1>متجر SD Play<br>اكتشف تطبيقات جديدة — وانشر تطبيقك أنت أيضاً</h1>
+      <p>تصفّح التطبيقات المعتمدة وحمّل ما يعجبك، أو أرسل تطبيقك للنشر. كل تطبيق جديد يمر بمراجعة المدير عبر واتساب قبل ظهوره في المتجر، حتى يبقى المحتوى مفيداً وموثوقاً.</p>
+      <div class="hero-actions">
+        <a class="btn btn-white" href="#apps">تصفح التطبيقات</a>
+        <a class="btn btn-outline-w" href="#publish">أضف تطبيقك للنشر</a>
+      </div>
+      <div class="hero-stats">
+        <div><b id="statApps">12</b> تطبيقاً معتمداً</div>
+        <div><b>100%</b> مراجعة قبل النشر</div>
+        <div><b>واتساب</b> موافقة المدير</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apps -->
+  <section id="apps">
+    <div class="sec-head">
+      <div>
+        <h2>التطبيقات والألعاب</h2>
+        <p>تطبيقات معتمدة من إدارة SD Play — اضغط على أي تطبيق لعرض التفاصيل</p>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="التصنيفات"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">لا توجد تطبيقات مطابقة لبحثك. جرّب كلمة أخرى أو تصنيفاً مختلفاً.</div>
+  </section>
+
+  <!-- How publishing works -->
+  <section>
+    <div class="sec-head"><div><h2>كيف تنشر تطبيقك في SD Play؟</h2><p>ثلاث خطوات بسيطة — والموافقة النهائية من المدير عبر واتساب</p></div></div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>املأ نموذج النشر</h3><p>اكتب اسم تطبيقك ووصفه وتصنيفه ورابط التحميل أو صفحة التطبيق في النموذج بالأسفل.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>أرسل الطلب عبر واتساب</h3><p>بضغطة زر يتحوّل طلبك إلى رسالة واتساب جاهزة تصل مباشرة إلى هاتف مدير المتجر.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>المراجعة ثم النشر</h3><p>يراجع المدير تطبيقك، وبعد موافقته عبر واتساب يُضاف التطبيق إلى المتجر ويظهر للجميع.</p></div>
+    </div>
+  </section>
+
+  <!-- Publish form -->
+  <section id="publish">
+    <div class="sec-head"><div><h2>انشر تطبيقك</h2><p>أرسل طلب النشر الآن — لن يظهر تطبيقك في المتجر إلا بعد موافقة المدير</p></div></div>
+    <div class="submit-grid">
+      <form class="panel" id="pubForm" novalidate>
+        <h3>نموذج طلب نشر تطبيق جديد</h3>
+        <p class="sub">عند الضغط على زر الإرسال، سيُفتح واتساب برسالة جاهزة تحتوي كل بيانات تطبيقك وتصل إلى المدير للمراجعة والموافقة.</p>
+        <div class="err" id="formErr">يرجى تعبئة الحقول المطلوبة: اسم التطبيق، اسم المطوّر، الوصف، ورابط التطبيق.</div>
+        <div class="two">
+          <div class="field"><label for="fName">اسم التطبيق <i>*</i></label><input id="fName" type="text" placeholder="مثال: مهامّي" required></div>
+          <div class="field"><label for="fDev">اسم المطوّر / الشركة <i>*</i></label><input id="fDev" type="text" placeholder="اسمك أو اسم فريقك" required></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="fCat">التصنيف <i>*</i></label>
+            <select id="fCat">
+              <option>ألعاب</option><option>أدوات</option><option>تعليم</option><option>تواصل</option>
+              <option>إنتاجية</option><option>صحة ولياقة</option><option>موسيقى</option><option>تسوق</option>
+              <option>تصوير</option><option>طعام</option><option>كتب</option><option>أخرى</option>
+            </select>
+          </div>
+          <div class="field"><label for="fEmail">بريدك الإلكتروني (اختياري)</label><input id="fEmail" type="email" placeholder="you@example.com" dir="ltr" style="text-align:left"></div>
+        </div>
+        <div class="field"><label for="fDesc">وصف التطبيق <i>*</i></label><textarea id="fDesc" placeholder="اشرح باختصار ماذا يفعل تطبيقك، ولمن هو مفيد، وأهم مزاياه…" required></textarea></div>
+        <div class="field"><label for="fLink">رابط التطبيق / رابط التحميل <i>*</i></label><input id="fLink" type="url" placeholder="https://…" dir="ltr" style="text-align:left" required><div class="hint">رابط ملف APK أو صفحة التطبيق أو موقعه الرسمي — سيتحقق منه المدير قبل الموافقة.</div></div>
+        <div class="two">
+          <div class="field"><label for="fSize">حجم التطبيق (اختياري)</label><input id="fSize" type="text" placeholder="مثال: 24 MB"></div>
+          <div class="field"><label for="fVer">رقم الإصدار (اختياري)</label><input id="fVer" type="text" placeholder="مثال: 1.0"></div>
+        </div>
+        <button type="submit" class="btn btn-wa btn-block" style="font-size:16px;padding:14px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.3.8-1.7 1.6-2.4 1.6-.6.1-1.4.2-4.7-1-4-1.7-6.5-6-6.7-6.3-.2-.3-1.6-2.1-1.6-4s.9-2.8 1.3-3.2c.4-.4.8-.5 1-.5h.8c.3 0 .6-.1.9.7l1.3 3.1c.1.3.1.6-.1.9l-.6.9-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.4 2.8 1.8 3.2 2 .4.2.6.2.9-.1l1-1.2c.3-.4.6-.3.9-.2l3 1.4c.4.2.6.3.7.5 0 .1 0 .7-.2 1.2z"/></svg>
+          إرسال طلب النشر عبر واتساب
+        </button>
+        <p class="note">بالضغط على الزر سيُفتح تطبيق واتساب على جهازك موجّهاً إلى رقم إدارة SD Play، وما عليك إلا الضغط على «إرسال» داخل واتساب.</p>
+      </form>
+
+      <div>
+        <div class="wa-box">
+          <h3>موافقة المدير عبر واتساب</h3>
+          <p>جميع طلبات النشر تصل إلى مدير SD Play على هذا الرقم، ولا يُنشر أي تطبيق قبل موافقته:</p>
+          <div class="wa-num">+249 991 974 489</div>
+          <a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="https://wa.me/249991974489?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B4%D8%B1%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%81%D9%8A%20SD%20Play">مراسلة الإدارة على واتساب</a>
+        </div>
+        <div class="panel" style="margin-top:14px">
+          <h3>شروط القبول في المتجر</h3>
+          <ul class="rules">
+            <li>التطبيق يعمل فعلياً ورابطه صحيح وقابل للتحميل</li>
+            <li>وصف واضح وصادق لما يقدمه التطبيق</li>
+            <li>لا يحتوي على محتوى ضار أو مضلل أو منسوخ</li>
+            <li>قرار القبول أو الرفض يصلك رداً على رسالة واتساب</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div><b>SD Play</b><br>متجر تطبيقات مفتوح للمطوّرين — النشر بعد مراجعة وموافقة الإدارة عبر واتساب.</div>
+    <div>للنشر والاستفسار: <a href="https://wa.me/249991974489" target="_blank" rel="noopener" dir="ltr">+249 991 974 489</a></div>
+  </div>
+</footer>
+
+<!-- App detail modal -->
+<dialog id="appDialog" aria-labelledby="dName">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="app-icon" id="dIcon">S</div>
+      <div style="flex:1;min-width:0">
+        <h3 id="dName">—</h3>
+        <div class="dev" id="dDev">—</div>
+        <div style="color:var(--muted);font-size:13px" id="dCat">—</div>
+      </div>
+      <button class="close-x" id="dClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="stats-row">
+      <div><b id="dRating">—</b> التقييم ★</div>
+      <div><b id="dDownloads">—</b> عملية تنزيل</div>
+      <div><b id="dSize">—</b> الحجم</div>
+      <div><b id="dVer">—</b> الإصدار</div>
+    </div>
+    <p class="desc" id="dDesc">—</p>
+    <div class="modal-actions">
+      <button class="btn btn-green" id="dInstall">تثبيت</button>
+      <a class="btn btn-ghost" id="dAsk" target="_blank" rel="noopener" href="#">سؤال الإدارة عنه واتساب</a>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var WA_NUMBER = "249991974489";
+
+var APPS = [
+  {name:"محرر الصور برو", dev:"استوديو لومن", cat:"تصوير", rating:4.7, downloads:"500K+", size:"38 MB", ver:"3.2", color:"#7b1fa2", desc:"حرّر صورك بأدوات احترافية: فلاتر، قصّ ذكي، إزالة خلفية، وتحسين تلقائي للجودة — مع تصدير بجودة عالية وبدون علامة مائية على الصور الأساسية."},
+  {name:"تعلم الإنجليزية بسهولة", dev:"أكاديمية لغتي", cat:"تعليم", rating:4.8, downloads:"1M+", size:"26 MB", ver:"2.5", color:"#1565c0", desc:"دروس قصيرة يومية للمفردات والقواعد والنطق، مع اختبارات تفاعلية ومتابعة لتقدّمك. مناسب للمبتدئين ومن يستعد لاختبارات اللغة."},
+  {name:"ألغاز الذكاء", dev:"فريق برين جيمز", cat:"ألعاب", rating:4.5, downloads:"250K+", size:"54 MB", ver:"1.9", color:"#ef6c00", desc:"مئات الألغاز والألعاب الذهنية المتدرجة الصعوبة: سودوكو، كلمات متقاطعة، وألغاز منطق — تحدّث أسبوعياً ولوحات صدارة للأصدقاء."},
+  {name:"مهامّي — منظم يومك", dev:"مهامّي", cat:"إنتاجية", rating:4.6, downloads:"100K+", size:"12 MB", ver:"4.0", color:"#00838f", desc:"قوائم مهام وتذكيرات ذكية ومزامنة فورية، مع تقارير أسبوعية لإنجازك. واجهة عربية كاملة ووضع تركيز يساعدك على إنهاء ما بدأته."},
+  {name:"لياقة اليوم", dev:"هيلث لاب", cat:"صحة ولياقة", rating:4.4, downloads:"300K+", size:"31 MB", ver:"2.1", color:"#2e7d32", desc:"خطط تمارين منزلية بدون معدات، عدّ خطوات وسعرات، وتذكير بشرب الماء. برامج مصنفة حسب هدفك: لياقة، قوة، أو مرونة."},
+  {name:"دردشة سريعة", dev:"تواصل تك", cat:"تواصل", rating:4.3, downloads:"2M+", size:"44 MB", ver:"5.7", color:"#0277bd", desc:"مراسلة فورية خفيفة تعمل بسلاسة حتى مع اتصال ضعيف، مع مجموعات ومكالمات صوتية ومشاركة ملفات — وتصميم يراعي خصوصيتك."},
+  {name:"موسيقى هادئة", dev:"نغم", cat:"موسيقى", rating:4.6, downloads:"750K+", size:"19 MB", ver:"1.4", color:"#6a1b9a", desc:"مكتبة مقاطع هادئة للتركيز والنوم والاسترخاء، مع مؤقّت نوم وقوائم تشغيل جاهزة حسب مزاجك — وتشغيل في الخلفية."},
+  {name:"وصفات بيتي", dev:"مطبخنا", cat:"طعام", rating:4.7, downloads:"400K+", size:"22 MB", ver:"2.8", color:"#c62828", desc:"آلاف الوصفات المنزلية بخطوات مصوّرة ومقادير دقيقة، مع بحث بالمكوّنات المتوفرة عندك وقوائم تسوق تلقائية."},
+  {name:"قارئ الكتب", dev:"دار المعرفة الرقمية", cat:"كتب", rating:4.5, downloads:"180K+", size:"16 MB", ver:"3.0", color:"#4e342e", desc:"اقرأ كتباً وروايات عربية بوضع ليلي مريح، علامات مرجعية، ومتابعة لموضع قراءتك على كل أجهزتك. مكتبة تتجدد أسبوعياً."},
+  {name:"طقس اليوم", dev:"سكاي داتا", cat:"أدوات", rating:4.4, downloads:"900K+", size:"9 MB", ver:"6.2", color:"#283593", desc:"توقعات دقيقة بالساعة ولسبعة أيام، تنبيهات بالأمطار والعواصف، وخرائط رادار — تغطية لمدن السودان والمنطقة العربية."},
+  {name:"متجر الحي", dev:"سوقنا", cat:"تسوق", rating:4.2, downloads:"150K+", size:"28 MB", ver:"1.7", color:"#ad1457", desc:"تسوّق من متاجر حيّك ومحلات مدينتك مع توصيل سريع ودفع عند الاستلام. عروض يومية من بائعين محليين موثّقين."},
+  {name:"حاسبة وأدوات", dev:"يوتيلز", cat:"أدوات", rating:4.6, downloads:"600K+", size:"7 MB", ver:"2.3", color:"#37474f", desc:"حاسبة علمية ومحوّل وحدات وعملات ومسّاح مستندات في تطبيق واحد خفيف — كل ما تحتاجه من أدوات يومية بدون إعلانات مزعجة."}
+];
+
+var CATS = ["الكل","ألعاب","أدوات","تعليم","تواصل","إنتاجية","صحة ولياقة","موسيقى","تسوق","تصوير","طعام","كتب"];
+var activeCat = "الكل";
+var query = "";
+
+var chipsEl = document.getElementById("chips");
+var gridEl = document.getElementById("grid");
+var emptyEl = document.getElementById("empty");
+document.getElementById("statApps").textContent = APPS.length;
+
+CATS.forEach(function(c){
+  var b = document.createElement("button");
+  b.className = "chip" + (c === activeCat ? " active" : "");
+  b.textContent = c;
+  b.addEventListener("click", function(){
+    activeCat = c;
+    chipsEl.querySelectorAll(".chip").forEach(function(x){ x.classList.remove("active"); });
+    b.classList.add("active");
+    render();
+  });
+  chipsEl.appendChild(b);
+});
+
+function render(){
+  var q = query.trim();
+  var list = APPS.filter(function(a){
+    var okCat = activeCat === "الكل" || a.cat === activeCat;
+    var okQ = !q || a.name.indexOf(q) > -1 || a.dev.indexOf(q) > -1 || a.cat.indexOf(q) > -1 || a.desc.indexOf(q) > -1;
+    return okCat && okQ;
+  });
+  gridEl.innerHTML = "";
+  list.forEach(function(a){
+    var card = document.createElement("button");
+    card.className = "app";
+    card.innerHTML =
+      '<div class="app-icon" style="background:' + a.color + '">' + a.name.charAt(0) + '</div>' +
+      '<h3></h3><p class="dev"></p>' +
+      '<div class="meta"><span class="star">★ ' + a.rating.toFixed(1) + '</span><span>' + a.downloads + ' تنزيل</span></div>' +
+      '<span class="cat-tag">' + a.cat + '</span>';
+    card.querySelector("h3").textContent = a.name;
+    card.querySelector(".dev").textContent = a.dev;
+    card.addEventListener("click", function(){ openApp(a); });
+    gridEl.appendChild(card);
+  });
+  emptyEl.classList.toggle("show", list.length === 0);
+}
+
+document.getElementById("searchInput").addEventListener("input", function(e){ query = e.target.value; render(); });
+
+/* Detail dialog */
+var dialog = document.getElementById("appDialog");
+var currentApp = null;
+function openApp(a){
+  currentApp = a;
+  var icon = document.getElementById("dIcon");
+  icon.textContent = a.name.charAt(0);
+  icon.style.background = a.color;
+  document.getElementById("dName").textContent = a.name;
+  document.getElementById("dDev").textContent = a.dev;
+  document.getElementById("dCat").textContent = a.cat + " • معتمد من إدارة SD Play";
+  document.getElementById("dRating").textContent = a.rating.toFixed(1);
+  document.getElementById("dDownloads").textContent = a.downloads;
+  document.getElementById("dSize").textContent = a.size;
+  document.getElementById("dVer").textContent = a.ver;
+  document.getElementById("dDesc").textContent = a.desc;
+  document.getElementById("dAsk").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("مرحباً، لدي استفسار عن تطبيق «" + a.name + "» المنشور في SD Play.");
+  if (typeof dialog.showModal === "function") dialog.showModal();
+}
+document.getElementById("dClose").addEventListener("click", function(){ dialog.close(); });
+dialog.addEventListener("click", function(e){ if (e.target === dialog) dialog.close(); });
+
+var toastEl = document.getElementById("toast");
+var toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3200);
+}
+document.getElementById("dInstall").addEventListener("click", function(){
+  if (!currentApp) return;
+  toast("بدأ تثبيت «" + currentApp.name + "» — ستجده في تطبيقات جهازك بعد اكتمال التنزيل");
+  dialog.close();
+});
+
+/* Publish form -> WhatsApp */
+document.getElementById("pubForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("fName").value.trim();
+  var dev = document.getElementById("fDev").value.trim();
+  var cat = document.getElementById("fCat").value;
+  var email = document.getElementById("fEmail").value.trim();
+  var desc = document.getElementById("fDesc").value.trim();
+  var link = document.getElementById("fLink").value.trim();
+  var size = document.getElementById("fSize").value.trim();
+  var ver = document.getElementById("fVer").value.trim();
+  var err = document.getElementById("formErr");
+  if (!name || !dev || !desc || !link){
+    err.classList.add("show");
+    err.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  err.classList.remove("show");
+  var lines = [
+    "طلب نشر تطبيق جديد في متجر SD Play",
+    "——————————",
+    "اسم التطبيق: " + name,
+    "المطوّر: " + dev,
+    "التصنيف: " + cat,
+    "وصف التطبيق: " + desc,
+    "رابط التطبيق: " + link
+  ];
+  if (email) lines.push("البريد الإلكتروني: " + email);
+  if (size) lines.push("حجم التطبيق: " + size);
+  if (ver) lines.push("رقم الإصدار: " + ver);
+  lines.push("——————————");
+  lines.push("أرجو مراجعة التطبيق والموافقة على نشره في SD Play.");
+  var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+  window.open(url, "_blank");
+  toast("سيُفتح واتساب الآن — اضغط «إرسال» داخل واتساب ليصل طلبك إلى المدير");
+});
+
+render();
+</script>
+</body>
+</html>
